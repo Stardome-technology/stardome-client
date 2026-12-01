@@ -107,3 +107,6 @@ progress.json
 *.png:Zone.Identifier
 payload*
 bootlog*
+
+# agent-internal tracking (lives in the private setups repo)
+tasks/
