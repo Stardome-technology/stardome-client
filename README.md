@@ -235,6 +235,15 @@ existing `FLAG_SIGN` path that the firmware already handles. The module
 does not distinguish endorsement from attestation requests; it treats
 all source data uniformly.
 
+> **Replacing this client with your own host firmware?** If your firmware
+> already implements the attestation `FLAG_SIGN` flow, no new command or
+> flag is needed for endorsement — only the exact request-payload assembly
+> (two concatenated bstrs, 8-byte big-endian timestamps) and the two-frame
+> (tree, then attestation) response parsing. The byte-level on-wire
+> contract is specified in
+> [`stardome-sead` → `docs/remote-endorsement.md`](https://github.com/Stardome-technology/stardome-sead/blob/main/docs/remote-endorsement.md);
+> this `endorse` command is one reference implementation of it.
+
 ## Third-party source policy (current phase)
 
 Third-party dependencies are currently managed as a mix of git submodules and copied snapshots. To minimize duplication and make updates predictable, the canonical source-of-truth for dependency and provenance information is this `README.md` section.
